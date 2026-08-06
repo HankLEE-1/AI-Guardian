@@ -16,25 +16,65 @@
   <img src="https://img.shields.io/badge/License-Apache%202.0-green?style=flat-square" />
   <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" />
 </p>
-Agent-Driven Network Security Traffic Monitoring & Analysis Platform
-The next-generation AI-powered security operations collaboration platform. It features intelligent alert triage, asset correlation, coordinated incident response, and automated report generation. This platform serves as a formidable new tool for safeguarding network operations.
+
+Agent-Driven Security Operations & Collaboration Platform — an intelligent hub that unifies alert triage, asset correlation, collaborative incident response, and automated reporting under a single AI-powered roof.
+
+---
+
+## Why AI-Guardian
+
+Security teams today face a familiar set of challenges that slow down every response:
+
+| Pain Point | What It Means |
+|:---|:---|
+| **Scattered context** | Analysts juggle SIEM, asset DB, threat intel feeds, and chat groups — switching between 5+ windows just to understand one alert |
+| **Manual busywork** | Confirming a high-severity finding means copy-pasting the same info into Word reports, Excel tracking sheets, and WeChat groups |
+| **Report fatigue** | Daily/weekly summary reports are assembled by hand; every reporting cycle triggers a scramble to gather stats |
+| **AI that needs babysitting** | Generic AI chat tools require crafting prompts on the fly and manually feeding context — they don't understand the SOC workflow |
+| **Blocklist anxiety** | Blocking an IP might break production; not blocking might let an attack through. The blacklist is a static wall of text |
+| **Tool silos** | WAF, NDR, IPS, and situational awareness platforms each have their own consoles — there's no unified command center |
+| **Tribal knowledge** | When senior analysts leave, their judgment patterns and experience walk out the door with them |
+
+**AI-Guardian** was built to solve these problems. It doesn't replace your existing security stack — it connects the dots, automates the repetitive parts, and captures institutional knowledge so your team can focus on what matters.
+
 ---
 
 ## What is AI-Guardian
 
-**AI-Guardian** 是一款以 **AI Agent** 为核心引擎的新一代安全运营平台。它不是简单的告警管理工具，而是一个完整的 **安全智能中枢**——从日志接入到威胁研判，从协同处置到经验沉淀，全链路由 AI 驱动。
+**AI-Guardian** is a next-generation security operations platform powered by a built-in AI Agent. It's not just another alert management tool — it's a **security intelligence hub** that orchestrates the entire incident lifecycle, from log ingestion to threat assessment to collaborative closure.
 
-**核心理念：** 让 AI 承担 80% 的重复研判工作，让安全人员聚焦于真正的决策。
+**Core philosophy:** Let AI handle 80% of repetitive analysis work so security professionals can focus on high-stakes decisions.
 
-### 与传统 SIEM/SOC 的区别
+### How It's Different
 
-| 维度 | 传统方案 | AI-Guardian |
+| Dimension | Traditional SIEM/SOC | AI-Guardian |
 |:---|:---|:---|
-| 告警研判 | 人工逐条分析，效率低 | AI Agent 自动研判，基于证据链生成结构化结论 |
-| 日志适配 | 依赖厂商插件，扩展性差 | 可视化正则规则引擎，适配任意格式 |
-| 知识沉淀 | 存在人脑中，人员流失即丢失 | STE 经验库，闭环告警自动转化为可复用知识 |
-| 处置流程 | 口头协调，状态不透明 | 四阶段工作流 + 角色权限 + 消息推送 |
-| 报告输出 | 手工拼凑，耗时耗力 | 模板引擎一键生成 Markdown / Excel / CSV |
+| Alert Analysis | Manual review, analyst-dependent efficiency | AI Agent auto-triaging with evidence-grounded conclusions |
+| Log Parsing | Vendor-specific plugins, hard to extend | Visual regex rules engine, adapts to any format |
+| Knowledge Retention | Lives in people's heads, lost on turnover | STE experience library — closed alerts auto-convert to reusable knowledge |
+| Incident Workflow | Verbal coordination, no visibility | Four-stage workflow + role-based access + push notifications |
+| Reporting | Hand-crafted reports, time-consuming | Template engine generates Markdown / Excel / CSV in one click |
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/HankLEE-1/AI-Guardian.git
+cd AI-Guardian
+cp .env.example .env
+docker compose up -d --build
+```
+
+| Service | URL |
+|:---|:---|
+| Web Console | `http://localhost:8080` |
+| API Docs | `http://localhost:8000/docs` |
+| Health Check | `http://localhost:8000/healthz` |
+
+Default admin: `admin / admin123`
+
+> ⚠️ For production, change `JWT_SECRET`, `INITIAL_ADMIN_PASSWORD`, and API keys in `.env`.
 
 ---
 
@@ -72,27 +112,38 @@ The next-generation AI-powered security operations collaboration platform. It fe
 ## Core Capabilities
 
 ### 🧠 AI Agent Engine
-- **自主任务建模**：Agent 根据告警上下文自动规划研判步骤
-- **证据检索与关联**：自动拉取资产信息、威胁情报、历史相似告警
-- **结构化反思**：对研判结果自我校验，发现矛盾时主动补查
-- **经验提取与复用**：闭环告警沉淀为 STE 经验，后续研判自动检索
-- **多模型兼容**：OpenAI / DeepSeek / 通义千问 / 智谱 / 硅基流动 / Ollama
+
+The platform's brain — a LangGraph-powered agent that autonomously drives the analysis pipeline:
+
+- **Task-aware planning**: Upon receiving an alert, the Agent automatically constructs an investigation plan based on alert type, severity, and available context
+- **Multi-source evidence retrieval**: Pulls asset registry data, threat intelligence lookups, and historical similar alerts in parallel
+- **Self-correcting reasoning**: Runs structured reflection on its own conclusions — when contradictions are found, it automatically schedules follow-up queries
+- **Experience-driven learning**: Every closed alert is distilled into a structured STE (Security Threat Experience) record, which the Agent retrieves and weighs when handling similar future events
+- **Model-agnostic**: Supports OpenAI, DeepSeek, Qwen, GLM, SiliconFlow, Ollama, and any OpenAI-compatible endpoint
 
 ### 📊 Alert Lifecycle Management
-- **统一解析**：原始日志 → 正则提取 → 结构化字段 → 资产关联 → 情报增强
-- **智能去重**：基于 `alert_hash` 的精确去重，跨时间窗口追踪
-- **四阶段流转**：监测 → 研判 → 处置 → 闭环，支持认领/指派/强制解锁
-- **实时协作**：消息中心推送、认领释放机制、状态流转通知
+
+- **Universal log parsing**: Raw logs → regex extraction → structured fields → asset enrichment → threat intel augmentation
+- **Deduplication**: Each alert carries a unique `alert_hash` for precise tracking across time windows
+- **Four-stage workflow**: Monitor → Analyst → Disposer → Closure, with claim/release/force-unlock mechanisms
+- **Real-time collaboration**: In-app notifications for status changes, assignments, and escalations
 
 ### 🔗 Asset & Threat Intelligence
-- **资产中心**：个体 + 网段资产，Excel 批量导入，自动关联告警 IP
-- **威胁情报**：集成主流情报源，自动查询 IP/域名信誉
-- **IP 名单**：黑白名单 + CIDR 匹配，毫秒级判定
+
+- **Asset registry**: Individual IPs + CIDR ranges, bulk import from Excel, auto-correlation with alert source/destination addresses
+- **Threat intelligence**: Integrated feeds for real-time IP/domain reputation checks
+- **IP lists**: Whitelist/blacklist management with CIDR matching, batch import/export, sub-millisecond lookup
 
 ### 📝 Reporting & Export
-- **模板引擎**：消息 / Excel / CSV 模板，拖拽式字段拼接
-- **报告中心**：从告警数据、运营总览一键生成结构化报告
-- **Webhook**：告警到达/状态变更自动推送至企业微信、钉钉
+
+- **Template engine**: Drag-and-drop field builder for message / Excel / CSV templates
+- **Report center**: One-click generation from operational data and alert summaries
+- **Webhook integration**: Auto-push alert arrivals and status changes to WeCom, DingTalk, or Feishu
+
+### 🔧 Rules & Templates
+
+- **Regex rule engine**: Visual testing interface, device-level rule adaptation, auto-generated rules from sample logs
+- **Template catalogs**: Pre-built message templates for incident notifications, Excel row templates for tracking sheets, CSV templates for data exchange
 
 ---
 
@@ -118,42 +169,36 @@ From raw log ingestion → regex parsing → structured fields → asset enrichm
 
 ---
 
-## Quick Start
+## Use Cases
 
-```bash
-git clone https://github.com/HankLEE-1/AI-Guardian.git
-cd AI-Guardian
-cp .env.example .env
-docker compose up -d --build
-```
-
-| Service | URL |
+| Scenario | How AI-Guardian Helps |
 |:---|:---|
-| Web Console | `http://localhost:8080` |
-| API Docs | `http://localhost:8000/docs` |
-| Health Check | `http://localhost:8000/healthz` |
-
-Default admin: `admin / admin123`
-
-> ⚠️ For production, change `JWT_SECRET`, `INITIAL_ADMIN_PASSWORD`, and API keys in `.env`.
+| **Red/Blue team exercises** | Rapidly ingest, triage, and distribute alerts across team members in real time |
+| **SOC daily operations** | Unify alerts from WAF, NDR, IPS, and situational awareness platforms into a single workbench |
+| **Asset-aware incident response** | Automatically correlate every alert with asset ownership, criticality, region, and business impact |
+| **Knowledge-driven SOC** | Build a growing repository of analyst experience that AI retrieves and applies to new incidents |
+| **Compliance & reporting** | Standardize alert output to group chat bots, regulatory reports, CSV exports, and Excel tracking sheets |
 
 ---
 
 ## Modules
 
-| Module | Description |
+The platform is organized into 12 functional modules, each designed for a specific security operations role:
+
+| Module | What It Does |
 |:---|:---|
-| **Dashboard** | Alert trends, status distribution, avg response time, top sources |
-| **Log Parser** | Paste raw logs → auto-extract fields → asset match → save as alert |
-| **Alert Workbench** | Hash search, claim/release, status flow, AI analysis, TI lookup, CSV export |
-| **AI Center** | Prompt management, multi-turn analysis chat, STE experience library |
-| **Asset Center** | Individual/CIDR assets, Excel import/export, owner & region management |
-| **Message Center** | Workflow notifications, unread alerts, hash-based quick jump |
-| **Report Center** | Create/edit/export reports from templates and operational data |
-| **Rule Center** | Regex rule engine with device-level adaptation and rule generator |
-| **Template Center** | Message / Excel / CSV templates with drag-and-drop field builder |
-| **IP Lists** | Whitelist/Blacklist with CIDR matching, batch import/export |
-| **Admin** | Users, roles, projects, devices, audit logs, task monitoring |
+| **Dashboard** | Real-time alert volume, status distribution, average handling time, recent incidents, and operational metrics |
+| **Log Parser** | Paste raw alert logs → one-click parse → auto-extract fields → match assets → check IP lists → save as an incident ticket |
+| **Alert Workbench** | Hash-based search, claim/release mechanism, status transitions, AI-assisted analysis, threat intelligence lookup, manual/auto-refresh (30s/1m/3m/5m), server-side pagination for high-volume environments, CSV export |
+| **AI Center** | Prompt management, multi-turn AI conversation with context, execution trace viewer, evidence package inspection, STE experience library, experience auto-extraction from closed alerts, AI-generated message templates |
+| **Asset Center** | Individual IP and CIDR assets, Excel import/export, asset fingerprinting, owner and region management, auto-correlation with alert IPs |
+| **Message Center** | Workflow-driven notifications, unread alerts, quick hash-based jump to the source alert |
+| **Report Center** | Create, edit, copy, export (Markdown), and delete reports; one-click generation from templates and operational data |
+| **Rule Center** | Meta-rules, custom regex rules, regex testing sandbox, device-level rule adaptation, rule generator from sample logs |
+| **Template Center** | Message, Excel, and CSV templates with drag-and-drop field composition |
+| **IP Lists** | Whitelist/blacklist with CIDR and IP range support, table-based CRUD, batch import, list export |
+| **Settings** | AI model gateway configuration, threat intelligence integration, message notification setup (global vs. personal), connectivity test, model list fetch |
+| **Admin Panel** | User management, projects, devices, NTP time sync, audit logs, background task monitoring, import history |
 
 ---
 
@@ -161,11 +206,11 @@ Default admin: `admin / admin123`
 
 | Role | Scope | Key Permissions |
 |:---|:---|:---|
-| `admin` | System | Full access: user mgmt, force unlock, delete, global config |
-| `monitor` | Monitoring | Sync alerts, parse logs, import history |
-| `analyst` | Analysis | Claim alerts, AI analysis, TI lookup, escalate/close |
-| `disposer` | Disposal | Claim disposal, block IPs, return to analysis, confirm closure |
-| `viewer` | Read-only | View all data, no write access |
+| `admin` | System | Full access: user management, force unlock, delete, global configuration |
+| `monitor` | Monitoring | Sync alerts, parse logs, view import history |
+| `analyst` | Analysis | Claim alerts, run AI analysis, query threat intelligence, escalate to disposer or close as false positive |
+| `disposer` | Disposal | Claim disposal tasks, block IPs, return to analyst for re-evaluation, confirm closure |
+| `viewer` | Read-only | View all platform data, no write operations |
 
 ---
 
@@ -179,21 +224,60 @@ Default admin: `admin / admin123`
 | Cache | Redis 7 |
 | AI Engine | LangGraph + OpenAI-Compatible API |
 | Excel | openpyxl |
+| Integration | Threat intelligence feeds, Webhook (WeCom / DingTalk / Feishu) |
 | Deploy | Docker Compose + Nginx reverse proxy |
 
 ---
 
 ## Demo Data
 
-Auto-initialized on first startup:
+Auto-initialized on first startup when `ENABLE_DEMO_DATA=true` (set in `.env`):
+
 - **Users**: `demo_analyst / demo123456`, `demo_viewer / demo123456`
 - **Projects**: Red Team Exercise, Daily SOC Operations
 - **Devices**: WAF, NDR, Situational Awareness Platform
-- **Assets**: Portal, Trading API, DB, Endpoints, WebLogic servers, CIDR ranges
+- **Assets**: Portal, Trading API, DB, Endpoints, WebLogic servers, CIDR ranges, auto-correlated with alert IPs
 - **Rules**: Generic five-tuple + device-specific parsers
 - **Templates**: Investigation report, Excel row, CSV export
+- **Alerts**: Pre-loaded sample alerts for verifying asset matching, AI analysis, hash search, dedup, dashboard, and export features
 
 > Public IPs in demo data use RFC 5737 documentation addresses.
+
+---
+
+## Changelog
+
+### v2.1.4
+- **System time management**: New "Time Sync" page in Admin Panel — configurable application timezone and NTP server list; business timestamps, daily stats, message read status, alert claims, and report generation follow the configured timezone
+- **Alert workbench refresh**: Added manual refresh button + auto-refresh toggle (30s/1m/3m/5m); switched to server-side pagination for high-volume environments
+- **IP list table view**: Migrated from text-area to per-record management — add, edit, delete, batch delete, filter, export, and batch import; CIDR/ranges preserved as rule entries
+- **Message notification enhancement**: Platform-specific webhook configuration (DingTalk, WeCom, Feishu) with separate URL, secret, and @member settings per platform
+- **Deployment compatibility**: Added `scripts/compose-up.sh` with automatic Docker Compose v1/v2 detection
+
+### v2.1.3
+- **Device rule/template export package**: New export/import feature for rule and template bundles per device — JSON format containing device info, parsing rules, and templates
+
+### v2.1.2
+- **Security incident tracking CSV**: Built-in export template with fields for alert ID, event ID, device, source/dest IP, analysis result, block location, and disposal notes
+- **Device type classification**: Devices can now be tagged as "monitoring" or "blocking" devices; blocking disposal selects the specific blocking device
+- **Demo data toggle**: `ENABLE_DEMO_DATA` defaults to `false` for clean production deployments
+
+### v2.1.1
+- **Unified configuration**: `.env` is the single source of truth — all passwords/secrets in `docker-compose.yml` reference `${VAR}`; `POSTGRES_PASSWORD` and `DEMO_USER_PASSWORD` as independent variables
+- **Docker compatibility**: Fixed `VITE_API_BASE_URL` injection issue; `docker-compose.yml` now compatible with both Compose v1 and v2
+- **Security hardening**: Startup validation module detects default JWT_SECRET and INITIAL_ADMIN_PASSWORD; logs `=== SECURITY WARNING ===` for insecure defaults
+- **Health check enhancement**: `/healthz` and `/readyz` endpoints now perform actual database connectivity checks (`SELECT 1`)
+- **Startup reliability**: Backend container waits for PostgreSQL readiness (up to 60s) before starting
+- **Frontend error feedback**: Admin panel CRUD operations display backend error messages via `message.error()`
+
+### v2.1
+- **Report center**: Create, edit, copy, export (Markdown), and delete reports; one-click generation from log parser and dashboard
+- **Permission fix**: Patched viewer role bypass vulnerability for write endpoints
+
+### v2.0.1
+- **Agent pipeline refactor**: Task modeling, evidence coverage check, structured reflection, targeted follow-up queries
+- **Settings upgrade**: AI connectivity test, model list fetch, personal vs. global config isolation, encrypted secret storage
+- **Rule engine**: `match_all` support for multi-hit extraction in parsing rules
 
 ---
 
