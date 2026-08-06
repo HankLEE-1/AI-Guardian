@@ -96,6 +96,28 @@ The next-generation AI-powered security operations collaboration platform. It fe
 
 ---
 
+## Core Scenario Flows / 核心场景流程
+
+### 1️⃣ AI Agent Execution Chain / AI Agent 执行链路
+
+The AI Agent orchestrates the entire alert triage and analysis pipeline — from receiving raw alerts, planning investigation steps, retrieving evidence, to generating structured conclusions. This is the brain of AI-Guardian.
+
+<img width="1672" alt="AI Agent Architecture" src="https://github.com/user-attachments/assets/80fb66ac-429e-4fe8-8ebf-b50d977ba9fd" />
+
+### 2️⃣ Alert Closure & Group Collaboration / 告警闭环与分组协作机制
+
+Multi-role collaboration workflow: monitor → analyst → disposer → closure. Each alert follows a clear lifecycle with claim/release/transfer mechanisms, ensuring every incident is handled by the right person. The entire process is auditable and traceable.
+
+![](https://cdn.nlark.com/yuque/0/2026/png/28328372/1779764135445-c1674106-9e43-4d6c-bf4c-debd1a56694e.png)
+
+### 3️⃣ Log-to-Alert Data Pipeline / 日志到告警的完整数据链路
+
+From raw log ingestion → regex parsing → structured fields → asset enrichment → threat intelligence lookup → alert creation, the entire pipeline is automated and auditable. Every transformation step is tracked for full traceability.
+
+![](https://cdn.nlark.com/yuque/0/2026/png/28328372/1779761999718-bb47057c-9f3d-4d43-b355-fd20f4c4c398.png)
+
+---
+
 ## Quick Start
 
 ```bash
